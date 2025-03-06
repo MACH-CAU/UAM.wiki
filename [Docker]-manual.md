@@ -161,7 +161,7 @@ docker attach $CONTAINER_NAME
 container name 말고 ID로 써도 된다. `exec -it` 하면 터미널이 새로 열린다.   
 `exec, attach` 둘다 살아있는 container에만 사용이 가능하다.
 
-### stop, rm
+### - stop, rm
 Image, container 들을 정지, 지우는 명령어들이다.  
 
 | 명령어 | 설명 |
