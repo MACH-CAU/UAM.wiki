@@ -63,14 +63,11 @@ _(`ttyUSB0`가 `/dev` 경로에서 뜨지 않았던 경험으로 인해 - 우종
 
 # 기타 세팅
 ### [리눅스 컴퓨터에서 학교 와이파이 접속하기](https://github.com/MACH-CAU/UAM/wiki/%5BUbuntu%5D-%EC%BB%B4%ED%93%A8%ED%84%B0%EC%97%90%EC%84%9C-%ED%95%99%EA%B5%90-%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4-%EC%A0%91%EC%86%8D%ED%95%98%EA%B8%B0)
-[Linux Hangul setting](https://ahnbk.dev/?p=368)
+### [Linux Hangul setting](https://ahnbk.dev/?p=368)
 
 <br/>
 <br/>
 # PX4
 ### [PX4 Autopilot 설치 가이드](https://github.com/MACH-CAU/UAM/wiki/%5BPX4%5D-PX4-Autopilot-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
-<br/>
-<br/>
-# (add)
 <br/>
 <br/>
