@@ -565,3 +565,351 @@
 | 5(latitude)  | latitude  | degE7 |
 | 6(longitude) | longitude | degE7 |
 | 7(altitude)  | altitude  | m     |
+
+##### VEHICLE_CMD_DO_SET_ROI_WPNEXT_OFFSET (196)
+- Sets the region of interest (ROI) to be toward next waypoint, with optional pitch/roll/yaw offset.
+- This can then be used by the vehicles control system to control the vehicle attitude and the attitude of various sensors such as cameras.
+- 관심 영역(ROI)을 다음 경로점으로 설정하는 명령어
+
+| param           | description                     | units |
+| --------------- | ------------------------------- | ----- |
+| 1               | -                               |       |
+| 2               | -                               |       |
+| 3               | -                               |       |
+| 4               | -                               |       |
+| 5(pitch offset) | pitch offset from next waypoint | deg   |
+| 6(roll offset)  | roll offset from next waypoint  | deg   |
+| 7(yaw offset)   | yaw offset from next waypoint   | deg   |
+
+##### VEHICLE_CMD_DO_SET_ROI_NONE (197)
+- Cancels any previous ROI command returning the vehicle/sensors to default flight characteristics.
+- This can then be used by the vehicles control system to control the vehicle attitude and the attitude of various sensors such as cameras.
+- 기존에 지정했던 ROI를 모두 삭제하는 명령어
+
+| param | description |
+| ----- | ----------- |
+| 1     | -           |
+| 2     | -           |
+| 3     | -           |
+| 4     | -           |
+| 5     | -           |
+| 6     | -           |
+| 7     | -           |
+
+##### VEHICLE_CMD_DO_CONTROL_VIDEO (200)
+- Control onboard camera system.
+- 온보드 카메라 제어하는 명령어
+
+| param           | description                                                                     | values | units |
+| --------------- | ------------------------------------------------------------------------------- | ------ | ----- |
+| 1(ID)           | Camera ID (-1 for all)                                                          |        |       |
+| 2(Transmission) | Transmission: 0: disabled, 1: enabled compressed, 2: enabled raw                |        |       |
+| 3(interval)     | Transmission mode: 0: video stream, >0: single images every n seconds (decimal) |        | s     |
+| 4(recording)    | Recording: 0: disabled, 1: enabled compressed, 2: enabled raw                   |        |       |
+| 5               | -                                                                               |        |       |
+| 6               | -                                                                               |        |       |
+| 7               | -                                                                               |        |       |
+
+##### VEHICLE_CMD_DO_SET_ROI (201)
+- Sets the region of interest (ROI) for a sensor set or the vehicle itself.
+- This can then be used by the vehicles control system to control the vehicle attitude and the attitude of various sensors such as cameras.
+- <span style="color:red">별로 쓸모 없어보임.</span> 쓸 필요 있으면 문서 참고할 것.
+
+##### VEHICLE_CMD_DO_MOUNT_CONFIGURE (204)
+- Mission command to configure a camera or antenna mount
+- 카메라랑 안테나 마운트 구성(?) 관련 명령어인듯. 마운트 상태 설정해주는 명령어일 수도?
+
+| param               | description                                    | values                                                                      |
+| ------------------- | ---------------------------------------------- | --------------------------------------------------------------------------- |
+| 1(Mode)             | Mount operation mode (see MAV_MOUNT_MODE enum) | [MAV_MOUNT_MODE](https://mavlink.io/en/messages/common.html#MAV_MOUNT_MODE) |
+| 2(stabilize roll)   | stabilize roll? (1 = yes, 0 = no)              |                                                                             |
+| 3(stabilize pitch)  | stabilize pitch? (1 = yes, 0 = no)             |                                                                             |
+| 4(stabilize yaw)    | stabilize yaw? (1 = yes, 0 = no)               |                                                                             |
+| 5(roll input mode)  | -                                              |                                                                             |
+| 6(pitch input mode) | -                                              |                                                                             |
+| 7(yaw input mode)   | -                                              |                                                                             |
+
+##### VEHICLE_CMD_DO_MOUNT_CONTROL (205)
+- Mission command to control a camera or antenna mount
+- 카메라, 안테나 마운트 제어 관련 명령어
+
+| param           | description                                      | values                                                                      | units |
+| --------------- | ------------------------------------------------ | --------------------------------------------------------------------------- | ----- |
+| 1(pitch or lat) | pitch or lat in degrees, depending on mount mode |                                                                             | deg   |
+| 2(roll or lon)  | roll or lon in degrees depending on mount mode   |                                                                             | deg   |
+| 3(yaw or alt)   | yaw or alt (in meters) depending on mount mode   |                                                                             |       |
+| 4               | reserved                                         |                                                                             |       |
+| 5               | reserved                                         |                                                                             |       |
+| 6               | reserved                                         |                                                                             |       |
+| 7(Mode)         | MAV_MOUNT_MODE enum value                        | [MAV_MOUNT_MODE](https://mavlink.io/en/messages/common.html#MAV_MOUNT_MODE) |       |
+
+##### VEHICLE_CMD_DO_SET_CAM_TRIGG_DIST (206)
+- Mission command to set camera trigger distance for this flight.
+- 해당 설정 거리를 초과하면 카메라가 작동되게 하는 명령어, 셔터 스피드도 설정 가능(shutter integration)
+
+
+| param       | description                      | values | units |
+| ----------- | -------------------------------- | ------ | ----- |
+| 1(distance) | Camera trigger distance (meters) |        | m     |
+| 2(shutter)  | Shutter integration time (ms)    |        | ms    |
+| 3           | -                                |        |       |
+| 4           | -                                |        |       |
+| 5           | -                                |        |       |
+| 6           | -                                |        |       |
+| 7           | -                                |        |       |
+
+##### VEHICLE_CMD_DO_FENCE_ENABLE (207)
+- Mission command to enable the geofence
+- geofence(가상 바운더리) 생성하는 명령어
+
+| param     | description                   |
+| --------- | ----------------------------- |
+| 1(enable) | enable? (0=disable, 1=enable) |
+| 2         | -                             |
+| 3         | -                             |
+| 4         | -                             |
+| 5         | -                             |
+| 6         | -                             |
+| 7         | -                             |
+
+##### VEHICLE_CMD_DO_PARACHUTE (208)
+- Mission command to trigger a parachute
+
+| param     | description                                                                         | values                                                                          |
+| --------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1(action) | action (0=disable, 1=enable, 2=release, for some systems see PARACHUTE_ACTION enum) | [PARACHUTE_ACTION](https://mavlink.io/en/messages/common.html#PARACHUTE_ACTION) |
+| 2         | -                                                                                   |                                                                                 |
+| 3         | -                                                                                   |                                                                                 |
+| 4         | -                                                                                   |                                                                                 |
+| 5         | -                                                                                   |                                                                                 |
+| 6         | -                                                                                   |                                                                                 |
+| 7         | -                                                                                   |                                                                                 |
+
+##### VEHICLE_CMD_DO_MOTOR_TEST (209)
+- motor test command
+
+| param            | description                                                                                                                       | values                                                                                          | units |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----- |
+| 1(instance)      | Motor instance number (from 1 to max number of motors on the vehicle).                                                            | min: 1, inc: 1                                                                                  |       |
+| 2(throttle type) | throttle type                                                                                                                     | [MOTOR_TEST_THROTTLE_TYPE](https://mavlink.io/en/messages/common.html#MOTOR_TEST_THROTTLE_TYPE) |       |
+| 3(throttle)      | throttle value(percentage)                                                                                                        |                                                                                                 |       |
+| 4(timeout)       | Timeout between tests that are run in sequence.                                                                                   |                                                                                                 | s     |
+| 5(motor count)   | Motor count. Number of motors to test in sequence: 0/1=one motor, 2= two motors, etc. The Timeout (param4) is used between tests. |                                                                                                 |       |
+| 6(test order)    | Motor test order.                                                                                                                 | [MOTOR_TEST_ORDER](https://mavlink.io/en/messages/common.html#MOTOR_TEST_ORDER)                 |       |
+| 7                | -                                                                                                                                 |                                                                                                 |       |
+
+##### VEHICLE_CMD_DO_INVERTED_FLIGHT (210)
+- Change to/from inverted flight.
+- 비행체를 뒤집어서 비행하게 하는 명령어
+
+| param       | description                     | values |
+| ----------- | ------------------------------- | ------ |
+| 1(inverted) | inverted (0=normal, 1=inverted) |        |
+| 2           | -                               |        |
+| 3           | -                               |        |
+| 4           | -                               |        |
+| 5           | -                               |        |
+| 6           | -                               |        |
+| 7           | -                               |        |
+
+##### <span style ="color:green">VEHICLE_CMD_DO_GRIPPER (211)</span>
+- Command to operate a gripper
+- 이번 UAM 미션에서 사용 가능한 지 알아봐야 할 듯
+- code 상에 param 설명 없음. MAVLink 기반으로 작성.
+
+| param       | description               | values                                                                        |
+| ----------- | ------------------------- | ----------------------------------------------------------------------------- |
+| 1(instance) | gripper instance number   | min: 1, inc: 1                                                                |
+| 2(action)   | gripper action to perform | [GRIPPER_ACTIONS](https://mavlink.io/en/messages/common.html#GRIPPER_ACTIONS) |
+| 3           | -                         |                                                                               |
+| 4           | -                         |                                                                               |
+| 5           | -                         |                                                                               |
+| 6           | -                         |                                                                               |
+| 7           | -                         |                                                                               |
+
+##### VEHICLE_CMD_DO_SET_CAM_TRIGG_INTERVAL (214)
+- Mission command to set camera trigger interval for this flight.
+- 206번과 뭐가 다른지 모르겠음. 안쓸듯
+
+##### VEHICLE_CMD_DO_MOUNT_CONTROL_QUAT (220)
+- Mission command to control a camera or antenna mount, using a quaternion as reference.
+- (x,y,z,w)좌표계를 통해 마운트를 조종하는 명령어
+
+| param | description                                 |
+| ----- | ------------------------------------------- |
+| 1     | quaternion param q1, w (1 in null-rotation) |
+| 2     | quaternion param q2, x (0 in null-rotation) |
+| 3     | quaternion param q3, y (0 in null-rotation) |
+| 4     | quaternion param q4, z (0 in null-rotation) |
+| 5     | -                                           |
+| 6     | -                                           |
+| 7     | -                                           |
+
+##### VEHICLE_CMD_DO_GUIDED_MASTER (221)
+- set id of master controller
+
+| param | description  | values                   |
+| ----- | ------------ | ------------------------ |
+| 1     | system ID    | min: 0, max: 255, inc: 1 |
+| 2     | component ID | min: 0, max: 255, inc: 1 |
+| 3     | -            |                          |
+| 4     | -            |                          |
+| 5     | -            |                          |
+| 6     | -            |                          |
+| 7     | -            |                          |
+
+##### VEHICLE_CMD_DO_GUIDED_LIMITS (222)
+- set limits for external control
+
+| param              | description                                                                                                                                                                                                                                   | values | units |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
+| 1(timeout)         | timeout - maximum time (in seconds) that external controller will be allowed to control vehicle. 0 means no timeout                                                                                                                           |        |       |
+| 2(min altitude)    | absolute altitude min (in meters, AMSL) - if vehicle moves below this alt, the command will be aborted and the mission will continue. 0 means no lower altitude limit                                                                         |        |       |
+| 3(max altitude)    | absolute altitude max (in meters)- if vehicle moves above this alt, the command will be aborted and the mission will continue. 0 means no upper altitude limit                                                                                |        |       |
+| 4(horiz mov limit) | horizontal move limit (in meters, AMSL) - if vehicle moves more than this distance from it's location at the moment the command was executed, the command will be aborted and the mission will continue. 0 means no horizontal altitude limit |        |       |
+| 5                  | -                                                                                                                                                                                                                                             |        |       |
+| 6                  | -                                                                                                                                                                                                                                             |        |       |
+| 7                  | -                                                                                                                                                                                                                                             |        |       |
+
+##### <span style="color:green">VEHICLE_CMD_PREFLIGHT_CALIBRATION (241)</spen>
+- Trigger calibration. 
+- This command will be only accepted if in pre-flight mode. 
+- Except for Temperature Calibration, only one sensor should be set in a single message and all others should be zero.
+- 켈리브레이션 명령어, 한번 써보는 것도 나쁘지 않을수도??
+
+| param                  | description                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1(gyro temp)           | 1: gyro calibration, 3: gyro temperature calibration                                                                                    |
+| 2(magnetometer)        | 1: magnetometer calibration                                                                                                             |
+| 3(ground pressure)     | 1: ground pressure calibration                                                                                                          |
+| 4(remote control)      | 1: radio RC calibration, 2: RC trim calibration                                                                                         |
+| 5(accelerometer)       | 1: accelerometer calibration, 2: board level calibration, 3: accelerometer temperature calibration, 4: simple accelerometer calibration |
+| 6(compmot or airspeed) | 1: APM: compass/motor interference calibration (PX4: airspeed calibration, deprecated), 2: airspeed calibration                         |
+| 7(esc or baro)         | 1: ESC calibration, 3: barometer temperature calibration                                                                                |
+
+##### PREFLIGHT_CALIBRATION_TEMPERATURE_CALIBRATION (3)
+- param value for VEHICLE_CMD_PREFLIGHT_CALIBRATION to start temperature calibration
+- param 설명 없음. MAVLink 문서에도 없음. 아마 그냥 쓰는 명령어인듯?
+
+##### <span style = "color:green">VEHICLE_CMD_PREFLIGHT_REBOOT_SHUTDOWN (246)</span>
+- Request the reboot or shutdown of system components.
+- 리부트 시키거나 off시키는 명령어
+
+| param        | description                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| 1(autopilot) | 0: Do nothing for autopilot, 1: Reboot autopilot, 2: Shutdown autopilot.                      |
+| 2(companion) | 0: Do nothing for onboard computer, 1: Reboot onboard computer, 2: Shutdown onboard computer. |
+| 3            | reserved                                                                                      |
+| 4            | reserved                                                                                      |
+| 5            | -                                                                                             |
+| 6            | -                                                                                             |
+| 7            | -                                                                                             |
+
+##### VEHICLE_CMD_GIMBAL_DEVICE_INFORMATION (283)
+- Command to ask information about a low level gimbal
+- param 값이 제시되지 않음. 그냥 쓰는 명령어인듯?
+
+##### VEHICLE_CMD_MISSION_START (300)
+- start running mission
+
+| param         | description                                                                        |
+| ------------- | ---------------------------------------------------------------------------------- |
+| 1(first item) | first_item: the first mission item to run                                          |
+| 2(last item)  | last_item: the last mission item to run (after this item is run, the mission ends) |
+
+##### VEHICLE_CMD_ACTUATOR_TEST (310)
+- Actuator testing command
+
+| param | description                                                                                                                                                                                                                                                                   | units                                                                                           |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1     | Output value: 1 means maximum positive output, 0 to center servos or minimum motor thrust (expected to spin), -1 for maximum negative (if not supported by the motors, i.e. motor is not reversible, smaller than 0 maps to NaN). And NaN maps to disarmed (stop the motors). |                                                                                                 |
+| 2     | Timeout after which the test command expires and the output is restored to the previous value. A timeout has to be set for safety reasons. A timeout of 0 means to restore the previous value immediately.                                                                    |                                                                                                 |
+| 3     | -                                                                                                                                                                                                                                                                             |                                                                                                 |
+| 4     | -                                                                                                                                                                                                                                                                             |                                                                                                 |
+| 5     | Actuator Output function                                                                                                                                                                                                                                                      | [ACTUATOR_OUTPUT_FUNCTION](https://mavlink.io/en/messages/common.html#ACTUATOR_OUTPUT_FUNCTION) |
+| 6     | -                                                                                                                                                                                                                                                                             |                                                                                                 |
+| 7     | -                                                                                                                                                                                                                                                                             |                                                                                                 |
+
+##### VEHICLE_CMD_COMPONENT_ARM_DISARM (400)
+- arm/disarm a component
+
+| param  | description           |
+| ------ | --------------------- |
+| 1(arm) | 1 to arm, 0 to disarm |
+
+##### VEHICLE_CMD_INJECT_FAILURE (420)
+- Inject artificial failure for testing purposes
+- param 값 없음. MAVLink 기반으로 작성.
+
+| param | description                                     | value                               |
+| ----- | ----------------------------------------------- | ----------------------------------- |
+| 1     | The unit which is affected by the failure.      | vehicle command에서 FAILURE_UNIT_ 볼 것 |
+| 2     | The type how the failure manifests itself.      | vehicle command에서 FAILURE_TYPE_ 볼 것 |
+| 3     | Instance affected by failure (0 to signal all). |                                     |
+
+##### VEHICLE_CMD_SET_CAMERA_MODE (530)
+- Set camera capture mode (photo, video, etc.)
+- param 값 존재하지 않음. MAVLink 기반으로 작성.
+
+| param | description                                                                                                                                                                                                                                                                                                    | values                                                                |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 1     | Target camera ID. 7 to 255: MAVLink camera component id. 1 to 6 for cameras attached to the autopilot, which don't have a distinct component id. 0: all cameras. This is used to target specific autopilot-connected cameras. It is also used to target specific cameras when the MAV_CMD is used in a mission |                                                                       |
+| 2     | camera mode                                                                                                                                                                                                                                                                                                    | [CAMERA_MODE](https://mavlink.io/en/messages/common.html#CAMERA_MODE) |
+| 3     | -                                                                                                                                                                                                                                                                                                              |                                                                       |
+| 4     | -                                                                                                                                                                                                                                                                                                              |                                                                       |
+| 7     | -                                                                                                                                                                                                                                                                                                              |                                                                       |
+
+##### VEHICLE_CMD_DO_GIMBAL_MANAGER_PITCHYAW (1000)
+- Setpoint to be sent to a gimbal manager to set a gimbal pitch and yaw
+- 짐벌 자체의 pitch와 yaw값을 조정하는 것 같음.
+- param 값 code에 없음. MAVLink기반으로 작성.
+
+| param | description                                                                                                                                                                                                                                                | values                                                                                  | units |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----- |
+| 1     | Pitch angle (positive to pitch up, relative to vehicle for FOLLOW mode, relative to world horizon for LOCK mode)                                                                                                                                           | min: -180 max: 180                                                                      | deg   |
+| 2     | Yaw angle (positive to yaw to the right, relative to vehicle for FOLLOW mode, absolute to North for LOCK mode).                                                                                                                                            | min: -180 max: 180                                                                      | deg   |
+| 3     | Pitch rate (positive to pitch up)                                                                                                                                                                                                                          |                                                                                         | deg/s |
+| 4     | Yaw rate (positive to yaw to the right)                                                                                                                                                                                                                    |                                                                                         | deg/s |
+| 5     | Yaw rate (positive to yaw to the right)Gimbal manager flags to useComponent ID of gimbal device to address (or 1-6 for non-MAVLink gimbal), 0 for all gimbal device components. Send command multiple times for more than one gimbal (but not all gimbals) | [GIMBAL_MANAGER_FLAGS](https://mavlink.io/en/messages/common.html#GIMBAL_MANAGER_FLAGS) |       |
+| 7     |                                                                                                                                                                                                                                                            |                                                                                         |       |
+
+##### VEHICLE_CMD_VIDEO_START_CAPTURE (2500)
+- Start a video capture.
+- code에 param 존재하지 않음. MAVLink기반으로 작성.
+
+| param | description                                                                                                                                                                                                                                                                                                    | units                  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1     | Video Stream ID (0 for all streams)                                                                                                                                                                                                                                                                            |                        |
+| 2     | Frequency CAMERA_CAPTURE_STATUS messages should be sent while recording (0 for no messages, otherwise frequency)                                                                                                                                                                                               | Hz                     |
+| 3     | Target camera ID. 7 to 255: MAVLink camera component id. 1 to 6 for cameras attached to the autopilot, which don't have a distinct component id. 0: all cameras. This is used to target specific autopilot-connected cameras. It is also used to target specific cameras when the MAV_CMD is used in a mission | min: 0 max: 255 inc: 1 |
+| 4     | -                                                                                                                                                                                                                                                                                                              |                        |
+| 5     | -                                                                                                                                                                                                                                                                                                              |                        |
+| 6     | -                                                                                                                                                                                                                                                                                                              |                        |
+| 7     | -                                                                                                                                                                                                                                                                                                              |                        |
+
+##### VEHICLE_CMD_VIDEO_STOP_CAPTURE(2501)
+- stop the current video capture
+- code에 param 존재하지 않음. MAVLink 기반으로 작성.
+
+| param | description                                                                                                                                                                                                                                                                                                     | values                 |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1     | Video Stream ID (0 for all streams)                                                                                                                                                                                                                                                                             | min: 0 inc: 1          |
+| 2     | Target camera ID. 7 to 255: MAVLink camera component id. 1 to 6 for cameras attached to the autopilot, which don't have a distinct component id. 0: all cameras. This is used to target specific autopilot-connected cameras. It is also used to target specific cameras when the MAV_CMD is used in a mission. | min: 0 max: 255 inc: 1 |
+| 3     | -                                                                                                                                                                                                                                                                                                               |                        |
+| 4     | -                                                                                                                                                                                                                                                                                                               |                        |
+| 5     | -                                                                                                                                                                                                                                                                                                               |                        |
+| 6     | -                                                                                                                                                                                                                                                                                                               |                        |
+| 7     | -                                                                                                                                                                                                                                                                                                               |                        |
+
+##### VEHICLE_CMD_DO_VTOL_TRANSITION (3000)
+- Request VTOL transition
+- code에 param 존재하지 않음. MAVLink 기반으로 작성.
+- vtol에 일반적이지 않은 transition에 한해서 사용 가능한 명령어인거 같음.
+- 일반적인 transition은 MAV_VTOL_STATE_MC, MAV_VTOL_STATE_FW 사용하라고 권장함.
+- 급격한 transition, 혹은 transition 강제하는 기능이 들어간 명령어인거 같음.
+
+| param | description                                                                                                                                                                                                                                                          | values                                                                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1     | The target VTOL state. For normal transitions, only MAV_VTOL_STATE_MC and MAV_VTOL_STATE_FW can be used                                                                                                                                                              | [MAV_VTOL_STATE](https://mavlink.io/en/messages/common.html#MAV_VTOL_STATE) |
+| 2     | Force immediate transition to the specified MAV_VTOL_STATE. 1: Force immediate, 0: normal transition. Can be used, for example, to trigger an emergency "Quadchute". Caution: Can be dangerous/damage vehicle, depending on autopilot implementation of this command |                                                                             |
+
