@@ -22,7 +22,7 @@
 - **Arming 전에 반드시 작동해야 하는 제어 장치**
 - Prearming을 막을 수 있음
 - 일반적으로 Pixhawk GPS1 포트에 연결됨 (buzzer 및 UI LED 포함)
-- `CBRK_IO_SAFE` 파라미터로 활성화/비활성화 가능
+- [CBRK_IO_SAFETY](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#CBRK_IO_SAFETY) 파라미터로 활성화/비활성화 가능
 
 자세한 설명: [Safety Switch · PX4 User Guide](https://docs.px4.io/main/en/advanced_config/safety.html)
 
@@ -38,8 +38,8 @@
 
 | 파라미터 | 설명 |
 |----------|------|
-| `RC_MAP_ARM_SW` | RC arm switch 채널 지정 (0 = 미할당) |
-| `COM_ARM_SWISBTN` | Arm 스위치가 버튼(1)인지 스위치(0)인지 지정 |
+| [RC_MAP_ARM_SW](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#RC_MAP_ARM_SW) | RC arm switch 채널 지정 (0 = 미할당) |
+| [COM_ARM_SWISBTN](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#COM_ARM_SWISBTN) | Arm 스위치가 버튼(1)인지 스위치(0)인지 지정 |
 
 > Arming switch가 설정되면 stick gesture는 **비활성화**됩니다.  
 > 이 설정은 **RC 컨트롤러에만 적용**되며, QGroundControl의 조이스틱에는 적용되지 않습니다.
