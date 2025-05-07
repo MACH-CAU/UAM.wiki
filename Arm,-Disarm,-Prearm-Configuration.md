@@ -9,6 +9,7 @@
 | **Disarmed** | 모터나 액추에이터에 전원 공급이 없는 상태 |
 | **Pre-armed** | 모터/프롭은 잠겨 있지만, 일부 전자장치에는 전원이 공급된 상태 |
 | **Armed** | 모터/프롭 포함, 전체 시스템에 전원 공급. 모터 작동 가능 상태로 위험함 |
+
 > ⚠️ Ground station에서는 Pre-armed 상태를 Disarmed로 표시할 수 있음 (기술적으로는 다르지만 안전하게 간주)
 
 ---
@@ -36,7 +37,8 @@
 | `RC_MAP_ARM_SW` | RC arm switch 채널 지정 (0 = 미할당) |
 | `COM_ARM_SWISBTN` | Arm 스위치가 버튼(1)인지 스위치(0)인지 지정 |
 
-> Arming switch가 설정되면 stick gesture는 **비활성화**됩니다.
+> Arming switch가 설정되면 stick gesture는 **비활성화**됩니다.  
+> 이 설정은 **RC 컨트롤러에만 적용**되며, QGroundControl의 조이스틱에는 적용되지 않습니다.
 
 ### 3. MAVLink Command
 - Ground Control Station에서 **arm/disarm 명령 전송** 가능
@@ -56,8 +58,9 @@ PX4는 특정 조건을 만족할 때만 arming을 허용합니다:
 PX4는 `10Hz`로 arming check를 수행하며, 실패 목록을 이벤트로 송신합니다.
 
 > ✔️ GCS 연결 시, 또는 arm/disarm 시점마다 상태를 확인 가능  
-> ✔️ QGroundControl(v4.2.0+)에서는 **Arming Check Report**로 상태 확인 가능  
-> ✔️ `SYS_STATUS` MAVLink 메시지로도 일부 상태 확인 가능
+> ✔️ QGroundControl(v4.2.0 이상)에서는 **[Arming Check Report](https://docs.px4.io/main/en/qgc/view/#arming-and-preflight-checks)** 로 상태 확인 가능  
+> ✔️ `SYS_STATUS` MAVLink 메시지로도 일부 상태 확인 가능  
+> ✔️ 추가 정보: **[arming/disarming safety settings](https://docs.px4.io/main/en/config/safety.html)**
 
 ---
 
@@ -77,5 +80,4 @@ PX4는 `10Hz`로 arming check를 수행하며, 실패 목록을 이벤트로 송
   - **표준 규칙(Standard Rule)** 모듈: Autopilot 연동 가능
   - **방송 규칙(Broadcast Rule)** 모듈: 독립형, 제한적
 
-> 📘 참고: [PX4 파라미터 편집기](https://docs.px4.io/main/en/advanced_config/parameters.html)  
-> `COM_ARM_*`, `COM_DISARM_*` 관련 파라미터 참고
+> 📘 참고: [PX4 파라미터 편집기](https://docs.px4.io/main/en/advanced)
