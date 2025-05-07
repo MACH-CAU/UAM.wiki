@@ -24,6 +24,10 @@
 - 일반적으로 Pixhawk GPS1 포트에 연결됨 (buzzer 및 UI LED 포함)
 - `CBRK_IO_SAFE` 파라미터로 활성화/비활성화 가능
 
+자세한 설명: [Safety Switch · PX4 User Guide](https://docs.px4.io/main/en/advanced_config/safety.html)
+
+---
+
 ### 2. Arming Switch / Button
 - RC 컨트롤러의 **스위치 또는 버튼**
 - 안전 스위치에 의한 Arming 방지는 불가
@@ -40,8 +44,14 @@
 > Arming switch가 설정되면 stick gesture는 **비활성화**됩니다.  
 > 이 설정은 **RC 컨트롤러에만 적용**되며, QGroundControl의 조이스틱에는 적용되지 않습니다.
 
+참고 링크:  
+- [Arming switch parameters](https://docs.px4.io/main/en/config/rc_input.html#rc-arming-switch)
+
+---
+
 ### 3. MAVLink Command
-- Ground Control Station에서 **arm/disarm 명령 전송** 가능
+- Ground Control Station에서 **arm/disarm 명령 전송** 가능  
+- 명령 예시: [MAV_CMD_COMPONENT_ARM_DISARM](https://mavlink.io/en/messages/common.html#MAV_CMD_COMPONENT_ARM_DISARM)
 
 ---
 
@@ -60,14 +70,16 @@ PX4는 `10Hz`로 arming check를 수행하며, 실패 목록을 이벤트로 송
 > ✔️ GCS 연결 시, 또는 arm/disarm 시점마다 상태를 확인 가능  
 > ✔️ QGroundControl(v4.2.0 이상)에서는 **[Arming Check Report](https://docs.px4.io/main/en/qgc/view/#arming-and-preflight-checks)** 로 상태 확인 가능  
 > ✔️ `SYS_STATUS` MAVLink 메시지로도 일부 상태 확인 가능  
-> ✔️ 추가 정보: **[arming/disarming safety settings](https://docs.px4.io/main/en/config/safety.html)**
+> ✔️ 추가 정보: [Arming & Preflight Checks · PX4 User Guide](https://docs.px4.io/main/en/qgc/view/#arming-and-preflight-checks)
 
 ---
 
 ## 🔧 개발 참고: 내부 구현
 
-- Client: `libevents > Event groups > health_and_arming_checks.h`
-- QGroundControl: `HealthAndArmingCheckReport.cc`
+- Client: `libevents > Event groups > health_and_arming_checks.h`  
+  관련 파일: [PX4 Firmware health_and_arming_checks.h](https://github.com/PX4/PX4-Autopilot/blob/main/src/lib/events/events_modules.h)
+- QGroundControl: `HealthAndArmingCheckReport.cc`  
+  관련 파일: [HealthAndArmingCheckReport.cc on GitHub](https://github.com/mavlink/qgroundcontrol/blob/master/src/HealthAndArmingCheckReport.cc)
 
 ---
 
@@ -80,4 +92,16 @@ PX4는 `10Hz`로 arming check를 수행하며, 실패 목록을 이벤트로 송
   - **표준 규칙(Standard Rule)** 모듈: Autopilot 연동 가능
   - **방송 규칙(Broadcast Rule)** 모듈: 독립형, 제한적
 
-> 📘 참고: [PX4 파라미터 편집기](https://docs.px4.io/main/en/advanced)
+PX4의 Remote ID 가이드:  
+- [Remote ID · PX4 User Guide](https://docs.px4.io/main/en/advanced_features/remote_id.html)  
+- [Remote ID Configuration Parameters](https://docs.px4.io/main/en/advanced_config/parameters.html#remote-id)
+
+---
+
+## 📘 참고 문서
+
+- [PX4 Arming / Disarming](https://docs.px4.io/main/en/config/safety.html#arming-and-disarming)  
+- [PX4 Parameter Reference](https://docs.px4.io/main/en/advanced_config/parameters.html)  
+  관련 파라미터: `COM_ARM_*`, `COM_DISARM_*` 등  
+- [Arming 상태 변화의 내부 메시지 흐름](https://github.com/PX4/PX4-Autopilot/blob/main/src/modules/commander/Commander.cpp)
+
