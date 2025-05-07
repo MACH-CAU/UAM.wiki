@@ -67,3 +67,9 @@ sudo ~/Downloads/펌웨어 폴더 이름/intel/이동시키는 펌웨어 파일 
 파일들의 형식이 iml.sfi, sfi, ddc가 있었는데 모두 옮겼다. (greb 명령어로 했을 때 iml.sfi가 없다고만 떠서 해다 파일만 옮겨봤지만 실패했다.)
 
 3. reboot
+
+
+
+
+4. 추가 자료 
+Intel wifi driver 저장소 : https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/tree/
