@@ -21,6 +21,7 @@ _(`ttyUSB0`가 `/dev` 경로에서 뜨지 않았던 경험으로 인해 - 우종
 ### [Fail Safe](https://github.com/MACH-CAU/UAM/wiki/%5BVTOL%5D-Fail-Safe)
 ### [리버싱 ssh 터널링](https://github.com/MACH-CAU/UAM/wiki/%5BVTOL%5D-%EB%A6%AC%EB%B2%84%EC%8B%B1-ssh-%ED%84%B0%EB%84%90%EB%A7%81)
 ### [QGC CMD 파라미터 정리](https://github.com/MACH-CAU/UAM/wiki/%5BVTOL%5DQGC-CMD-%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0-%EC%A0%95%EB%A6%AC)
+### [Arm, Disarm, Prearm Configuration](https://github.com/MACH-CAU/UAM/wiki/Arm,-Disarm,-Prearm-Configuration)
 <br/>
 <br/>
 
