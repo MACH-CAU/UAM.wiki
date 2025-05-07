@@ -16,7 +16,7 @@
 	* PX4는 QGroundControl의 파라미터 편집기https://docs.px4.io/main/en/advanced_config/parameters.html 를 통해 편집할 수 있는 파라미터를 사용하여 pre arming, arming, disarming의 동작 방식을 구성할 수 있도록 합니다.
 	* TIP: Arming/disarming parameters can be found in [Parameter Reference > Commander](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#commander) (search for COM_ARM_* and COM_DISARM_*).
 
-Arming Button/Switch
+**Arming Button/Switch**
 Arming button 또는 “momentary switch”는 gesture-based arming대신에 arm/disarm 트리거로 구성할 수 있습니다. (arming switch 설정 시 arming gesture가 비활성화됩니다) 버튼(스위치)는 arm과 disarm을 하기 위해 1초정도 눌러야 합니다. (추가적으로 two-position 스위치 방식은 각각 arming/disarming으로 사용 가능하지만 주로 레이싱 드론용으로 추천되는 방식이다.)
 스위치 또는 버튼은 RC_MAP_ARM_SW를 사용하여 할당(및 활성화)되며, 스위치 "타입"은 COM_ARM_SWISBTN을 사용하여 구성됩니다.
 
@@ -24,18 +24,12 @@ RC_MAP_ARM_SW: RC arm switch 채널 (기본은 0 – 미할당) 특정 RC 채널
 	* 즉, stick gesture는 비활성화 됩니다. 
 	* 이 설정은 RC 컨트롤러에 적용됩니다. QGroundControl을 통해 연결된 조이스틱 컨트롤러에는 적용되지 않습니다.
    
-
-
-
-
-
-
 COM_ARM_SWISBTN: Arm 스위치는 순간적인 버튼이다.
 	* 0: Arm 스위치는 스위치 전환 시 arm/disarm 명령이 전송되는 2-position 스위치입니다.
 	* 1: Arm 스위치는 설정된 시간 동안 버튼을 누른 후 arm/disarm 명령이 전송되는 버튼 또는 순간적인 버튼입니다(COM_RC_ARM_HYST).
 	* 스위치는 QGroundControl [Flight Mode](https://docs.px4.io/main/en/config/flight_mode.html) 설정의 일부로도 설정할 수 있습니다.
 
-Pre-Arm Checks
+**Pre-Arm Checks**
 사고를 줄이기 위해서 비행체는 특정 조건이 충족시에만 arm이 허용됩니다. Arming은 다음과 같은 경우에 막아집니다.
 	* 비행체가 “healthy(정상작동)”한 상태가 아닌 경우. 예를 들어 calibration을 하지 않았거나, 센서 오류가 보고된 경우
 	* 비행체에 작동하지 않은 safety switch가 있는 경우(앞서 언급했듯이 safety 스위치가 작동되야 arming 가능)
