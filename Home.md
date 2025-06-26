@@ -27,7 +27,7 @@ _(`ttyUSB0`가 `/dev` 경로에서 뜨지 않았던 경험으로 인해 - 우종
 
 # gazebo 관련
 ### [Editing Gazebo files](https://github.com/MACH-CAU/UAM/wiki/%5BGazebo%5D-Editing-Gazebo-files)
-### [Gazebo simulation introduction](https://github.com/MACH-CAU/UAM/wiki/%5BGazebo%5D-Gazebo-simulation-introduction)
+### [Gazebo simulation introduction](https://github.com/MACH-CAU/UAM/wiki/%5BGazebo%5D-Gazebo-simulation)
 <br/>
 <br/>
 
