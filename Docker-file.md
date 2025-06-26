@@ -1,10 +1,3 @@
-ROS 2 + PX4 + micro XRCE-DDS Dockerfile (Ubuntu 22.04, ROS 2 Humble)
-아래는 ROS 2 Humble, PX4 SITL, micro XRCE-DDS Agent 환경을 포함한 통합 개발용 Dockerfile입니다.
-
-📦 Dockerfile
-dockerfile
-Copy
-Edit
 FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -21,6 +14,7 @@ RUN apt-get update && \
 # ---------- 2) ROS 2 Humble 저장소 추가 --------------------------------------
 RUN apt-get install -y software-properties-common curl gnupg lsb-release \
                        git build-essential cmake wget python3-pip && \
+                       
     curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
         -o /usr/share/keyrings/ros-archive-keyring.gpg && \
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
@@ -28,9 +22,9 @@ RUN apt-get install -y software-properties-common curl gnupg lsb-release \
          tee /etc/apt/sources.list.d/ros2.list && \
     apt-get update && \
     apt-get install -y ros-humble-desktop ros-dev-tools \
-                       python3-colcon-common-extensions python3-rosdep \
+									    python3-colcon-common-extensions python3-rosdep \
                        python3-vcstool && \
-    rosdep init && rosdep update
+									    rosdep init && rosdep update
 
 # ---------- 3) Python 의존성 --------------------------------------------------
 RUN python3 -m pip install --no-cache-dir --upgrade \
@@ -45,7 +39,9 @@ RUN python3 -m pip install --no-cache-dir --upgrade \
 WORKDIR /root
 RUN git clone --recursive https://github.com/PX4/PX4-Autopilot.git && \
     cd PX4-Autopilot && \
+    # 필수 의존성 및 SITL/Gazebo 설치
     bash Tools/setup/ubuntu.sh  --no-nuttx  --verbose && \
+    # (옵션) 첫 번 째 빌드로 캐시 생성 – 필요 없으면 주석 처리
     make -j4 px4_sitl
 
 ENV PX4_AUTOPILOT=/opt/PX4-Autopilot
@@ -73,6 +69,7 @@ RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash"           >> ~/.bashrc && \
     echo "export ROS_DOMAIN_ID=0"                             >> ~/.bashrc
 
 # ---------- 8) 기본 실행 ------------------------------------------------------
+# 포트 8888/UDP - uXRCE-DDS 기본 포트
 EXPOSE 8888/udp
 WORKDIR /root
 CMD ["/bin/bash"]
