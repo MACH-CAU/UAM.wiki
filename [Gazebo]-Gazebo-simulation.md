@@ -12,4 +12,8 @@ Gazebo 홈페이지에서 제공하는 tutorial : [Gazebo Garden Tutorial](https
 
 # 설치
 PX4를 설치할 때 기본적으로 Gazebo Garden이 설치된다.\
-Gazebo Garden은 Ignition라인 중 하나이다. JMAVsim과 같은 다른 simulation 툴을 사용할 수 있으나 이번 프로젝트에선 Gazebo를 사용할 것 이다.
+Gazebo Garden은 Ignition라인 중 하나이다. JMAVsim과 같은 다른 simulation 툴을 사용할 수 있으나 이번 프로젝트에선 Gazebo-classic를 사용할 것 이다.
+
+### Gazebo-classic install
+https://classic.gazebosim.org/tutorials?tut=install_ubuntu
+
