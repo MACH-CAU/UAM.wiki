@@ -15,7 +15,7 @@ ROS2가 PX4에 기여하는 유일한 라이브러리는 `px4_msgs`에서 가져
 ```shell
 cd
 
-sudo apt-get udpate
+sudo apt-get update
 
 sudo apt-get upgrade
 
