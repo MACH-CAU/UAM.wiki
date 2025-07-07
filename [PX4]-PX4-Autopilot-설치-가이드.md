@@ -21,7 +21,6 @@ sudo apt-get upgrade
 
 sudo apt-get install git
 
-git clone https://github.com/PX4/PX4-Autopilot.git --recursive
 git clone https://github.com/PX4/PX4-Autopilot.git --recursive -b release/1.14
 
 bash ./PX4-Autopilot/Tools/setup/ubuntu.sh
