@@ -57,10 +57,6 @@ sudo apt update && sudo apt upgrade -y
 
 sudo apt install ros-humble-desktop
 
-sudo apt install ros-humble-ros-base
-
-sudo apt install ros-dev-tools
-
 source /opt/ros/humble/setup.bash && echo "source /opt/ros/humble/setup.bash" >> .bashrc
 ```
 만일 위 설치를 하는 도중 문제가 생긴다면 다음 [Installation of ROS2 Humble](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) 공식 문서를 참조하시길 바랍니다.
