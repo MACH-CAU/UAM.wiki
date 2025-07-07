@@ -96,6 +96,7 @@ sudo ldconfig /usr/local/lib/
 ``` shell
 MicroXRCEAgent udp4 -p 8888
 ```
+![image](https://github.com/user-attachments/assets/16858d02-53e1-44fc-8dd9-801d5d1518cf)
 
 ## PX4 시뮬레이션 작동 확인
 터미널을 두 개 연 후 한 창에는 **uXRCE-DDS**를 실행,
